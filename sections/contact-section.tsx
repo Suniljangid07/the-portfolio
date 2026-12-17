@@ -123,7 +123,7 @@ export function ContactSection() {
                                         email to start the conversation.
                                     </div>
                                     <GlowButton
-                                        href="mailto:suniljangid07@gmail.com"
+                                        href="mailto:jangidsunil248@gmail.com"
                                         className="w-fit !min-w-[220px]"
                                         icon={
                                             <FiSend
