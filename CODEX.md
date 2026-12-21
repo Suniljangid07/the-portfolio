@@ -46,9 +46,9 @@ All reusable patterns, component templates, CSS systems, and data schemas for th
   --glow-purple: 0 20px 60px rgba(124, 58, 237, 0.2);
 
   /* Typography */
-  --font-display: 'Syne', sans-serif;
-  --font-body: 'DM Sans', sans-serif;
-  --font-mono: 'JetBrains Mono', monospace;
+  --font-display: "Syne", sans-serif;
+  --font-body: "DM Sans", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
 
   /* Spacing */
   --section-padding: 120px 0;
@@ -70,7 +70,10 @@ All reusable patterns, component templates, CSS systems, and data schemas for th
 }
 
 .glass-hover {
-  transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+  transition:
+    background 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
 }
 .glass-hover:hover {
   background: var(--bg-card-hover);
@@ -78,15 +81,34 @@ All reusable patterns, component templates, CSS systems, and data schemas for th
 }
 
 /* Accent border variants */
-.glass-cyan  { border-top: 2px solid rgba(0, 212, 255, 0.4); }
-.glass-blue  { border-top: 2px solid rgba(79, 142, 247, 0.4); }
-.glass-purple{ border-top: 2px solid rgba(124, 58, 237, 0.4); }
-.glass-green { border-top: 2px solid rgba(0, 255, 136, 0.4); }
-.glass-orange{ border-top: 2px solid rgba(255, 107, 53, 0.4); }
+.glass-cyan {
+  border-top: 2px solid rgba(0, 212, 255, 0.4);
+}
+.glass-blue {
+  border-top: 2px solid rgba(79, 142, 247, 0.4);
+}
+.glass-purple {
+  border-top: 2px solid rgba(124, 58, 237, 0.4);
+}
+.glass-green {
+  border-top: 2px solid rgba(0, 255, 136, 0.4);
+}
+.glass-orange {
+  border-top: 2px solid rgba(255, 107, 53, 0.4);
+}
 
-.glass-cyan:hover   { box-shadow: var(--glow-cyan-strong); border-top-color: rgba(0,212,255,0.9); }
-.glass-blue:hover   { box-shadow: var(--glow-blue); border-top-color: rgba(79,142,247,0.9); }
-.glass-purple:hover { box-shadow: var(--glow-purple); border-top-color: rgba(124,58,237,0.9); }
+.glass-cyan:hover {
+  box-shadow: var(--glow-cyan-strong);
+  border-top-color: rgba(0, 212, 255, 0.9);
+}
+.glass-blue:hover {
+  box-shadow: var(--glow-blue);
+  border-top-color: rgba(79, 142, 247, 0.9);
+}
+.glass-purple:hover {
+  box-shadow: var(--glow-purple);
+  border-top-color: rgba(124, 58, 237, 0.9);
+}
 
 /* ============================================
    3D TRANSFORM SYSTEM
@@ -98,8 +120,9 @@ All reusable patterns, component templates, CSS systems, and data schemas for th
 
 .card-3d {
   transform-style: preserve-3d;
-  transition: transform 0.35s cubic-bezier(0.23, 1, 0.32, 1),
-              box-shadow 0.35s ease;
+  transition:
+    transform 0.35s cubic-bezier(0.23, 1, 0.32, 1),
+    box-shadow 0.35s ease;
   will-change: transform;
 }
 
@@ -109,8 +132,12 @@ All reusable patterns, component templates, CSS systems, and data schemas for th
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .card-3d { transition: none; }
-  .card-3d:hover { transform: none; }
+  .card-3d {
+    transition: none;
+  }
+  .card-3d:hover {
+    transform: none;
+  }
 }
 
 /* ============================================
@@ -120,8 +147,9 @@ All reusable patterns, component templates, CSS systems, and data schemas for th
 .reveal {
   opacity: 0;
   transform: translateY(40px);
-  transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
-              transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+  transition:
+    opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .reveal.visible {
@@ -130,14 +158,28 @@ All reusable patterns, component templates, CSS systems, and data schemas for th
 }
 
 /* Stagger delays */
-.reveal-delay-1 { transition-delay: 100ms; }
-.reveal-delay-2 { transition-delay: 200ms; }
-.reveal-delay-3 { transition-delay: 300ms; }
-.reveal-delay-4 { transition-delay: 400ms; }
-.reveal-delay-5 { transition-delay: 500ms; }
+.reveal-delay-1 {
+  transition-delay: 100ms;
+}
+.reveal-delay-2 {
+  transition-delay: 200ms;
+}
+.reveal-delay-3 {
+  transition-delay: 300ms;
+}
+.reveal-delay-4 {
+  transition-delay: 400ms;
+}
+.reveal-delay-5 {
+  transition-delay: 500ms;
+}
 
 @media (prefers-reduced-motion: reduce) {
-  .reveal { opacity: 1; transform: none; transition: none; }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
 }
 
 /* ============================================
@@ -188,7 +230,9 @@ All reusable patterns, component templates, CSS systems, and data schemas for th
   border-radius: 8px;
   border: none;
   cursor: pointer;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
   text-decoration: none;
 }
 .btn-primary:hover {
@@ -208,7 +252,10 @@ All reusable patterns, component templates, CSS systems, and data schemas for th
   border: 1px solid var(--border-glass-hover);
   border-radius: 8px;
   cursor: pointer;
-  transition: border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+  transition:
+    border-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s ease;
   text-decoration: none;
 }
 .btn-ghost:hover {
@@ -232,11 +279,31 @@ All reusable patterns, component templates, CSS systems, and data schemas for th
   white-space: nowrap;
 }
 
-.tech-badge-cyan   { color: #00d4ff; border-color: rgba(0,212,255,0.3); background: rgba(0,212,255,0.08); }
-.tech-badge-blue   { color: #4f8ef7; border-color: rgba(79,142,247,0.3); background: rgba(79,142,247,0.08); }
-.tech-badge-purple { color: #a78bfa; border-color: rgba(124,58,237,0.3); background: rgba(124,58,237,0.08); }
-.tech-badge-green  { color: #00ff88; border-color: rgba(0,255,136,0.3); background: rgba(0,255,136,0.08); }
-.tech-badge-gray   { color: #8888aa; border-color: rgba(136,136,170,0.3); background: rgba(136,136,170,0.08); }
+.tech-badge-cyan {
+  color: #00d4ff;
+  border-color: rgba(0, 212, 255, 0.3);
+  background: rgba(0, 212, 255, 0.08);
+}
+.tech-badge-blue {
+  color: #4f8ef7;
+  border-color: rgba(79, 142, 247, 0.3);
+  background: rgba(79, 142, 247, 0.08);
+}
+.tech-badge-purple {
+  color: #a78bfa;
+  border-color: rgba(124, 58, 237, 0.3);
+  background: rgba(124, 58, 237, 0.08);
+}
+.tech-badge-green {
+  color: #00ff88;
+  border-color: rgba(0, 255, 136, 0.3);
+  background: rgba(0, 255, 136, 0.08);
+}
+.tech-badge-gray {
+  color: #8888aa;
+  border-color: rgba(136, 136, 170, 0.3);
+  background: rgba(136, 136, 170, 0.08);
+}
 
 /* ============================================
    TERMINAL BLOCK SYSTEM
@@ -264,9 +331,15 @@ All reusable patterns, component templates, CSS systems, and data schemas for th
   border-radius: 50%;
 }
 
-.terminal-dot-red    { background: #ff5f57; }
-.terminal-dot-yellow { background: #ffbd2e; }
-.terminal-dot-green  { background: #28c940; }
+.terminal-dot-red {
+  background: #ff5f57;
+}
+.terminal-dot-yellow {
+  background: #ffbd2e;
+}
+.terminal-dot-green {
+  background: #28c940;
+}
 
 .terminal-path {
   color: var(--accent-cyan);
@@ -281,14 +354,27 @@ All reusable patterns, component templates, CSS systems, and data schemas for th
   line-height: 1.6;
 }
 
-.terminal-key   { color: var(--text-muted); }
-.terminal-arrow { color: var(--text-muted); }
-.terminal-value { color: var(--text-primary); }
-.terminal-value-accent { color: var(--accent-cyan); }
+.terminal-key {
+  color: var(--text-muted);
+}
+.terminal-arrow {
+  color: var(--text-muted);
+}
+.terminal-value {
+  color: var(--text-primary);
+}
+.terminal-value-accent {
+  color: var(--accent-cyan);
+}
 
 @keyframes blink {
-  0%, 100% { opacity: 1; }
-  50%       { opacity: 0; }
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
 }
 
 .terminal-cursor {
@@ -316,7 +402,12 @@ All reusable patterns, component templates, CSS systems, and data schemas for th
   top: 0;
   bottom: 0;
   width: 2px;
-  background: linear-gradient(to bottom, var(--accent-cyan), var(--accent-purple), transparent);
+  background: linear-gradient(
+    to bottom,
+    var(--accent-cyan),
+    var(--accent-purple),
+    transparent
+  );
 }
 
 .timeline-dot {
@@ -341,8 +432,20 @@ All reusable patterns, component templates, CSS systems, and data schemas for th
 
 .ticker-wrapper {
   overflow: hidden;
-  mask: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
-  -webkit-mask: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+  mask: linear-gradient(
+    to right,
+    transparent,
+    black 10%,
+    black 90%,
+    transparent
+  );
+  -webkit-mask: linear-gradient(
+    to right,
+    transparent,
+    black 10%,
+    black 90%,
+    transparent
+  );
 }
 
 .ticker-track {
@@ -357,8 +460,12 @@ All reusable patterns, component templates, CSS systems, and data schemas for th
 }
 
 @keyframes ticker-scroll {
-  from { transform: translateX(0); }
-  to   { transform: translateX(-50%); }
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
 }
 
 /* ============================================
@@ -367,7 +474,12 @@ All reusable patterns, component templates, CSS systems, and data schemas for th
 
 .section-divider {
   height: 1px;
-  background: linear-gradient(to right, transparent, var(--border-glass), transparent);
+  background: linear-gradient(
+    to right,
+    transparent,
+    var(--border-glass),
+    transparent
+  );
   margin: 0 auto;
   max-width: 800px;
 }
@@ -384,16 +496,26 @@ All reusable patterns, component templates, CSS systems, and data schemas for th
   pointer-events: none;
 }
 
-.glow-orb-cyan   { background: var(--accent-cyan); }
-.glow-orb-blue   { background: var(--accent-blue); }
-.glow-orb-purple { background: var(--accent-purple); }
+.glow-orb-cyan {
+  background: var(--accent-cyan);
+}
+.glow-orb-blue {
+  background: var(--accent-blue);
+}
+.glow-orb-purple {
+  background: var(--accent-purple);
+}
 
 /* ============================================
    SCROLLBAR
    ============================================ */
 
-::-webkit-scrollbar { width: 6px; }
-::-webkit-scrollbar-track { background: var(--bg-primary); }
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
 ::-webkit-scrollbar-thumb {
   background: linear-gradient(var(--accent-cyan), var(--accent-purple));
   border-radius: 3px;
@@ -404,8 +526,14 @@ All reusable patterns, component templates, CSS systems, and data schemas for th
    ============================================ */
 
 @keyframes pulse-ring {
-  0%   { transform: scale(0.8); opacity: 1; }
-  100% { transform: scale(2); opacity: 0; }
+  0% {
+    transform: scale(0.8);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(2);
+    opacity: 0;
+  }
 }
 
 .live-badge {
@@ -427,14 +555,14 @@ All reusable patterns, component templates, CSS systems, and data schemas for th
   height: 6px;
 }
 .live-dot::before {
-  content: '';
+  content: "";
   position: absolute;
   inset: 0;
   border-radius: 50%;
   background: #00ff88;
 }
 .live-dot::after {
-  content: '';
+  content: "";
   position: absolute;
   inset: -2px;
   border-radius: 50%;
@@ -448,236 +576,372 @@ All reusable patterns, component templates, CSS systems, and data schemas for th
 ## 2. TypeScript Data Schemas
 
 ### src/data/projects.ts
+
 ```typescript
 export interface Project {
-  id: string
-  title: string
-  description: string
-  longDesc: string
-  tags: string[]
-  featured: boolean
-  accent: 'cyan' | 'blue' | 'purple' | 'green'
+  id: string;
+  title: string;
+  description: string;
+  longDesc: string;
+  tags: string[];
+  featured: boolean;
+  accent: "cyan" | "blue" | "purple" | "green";
 }
 
 export const projects: Project[] = [
   {
-    id: 'ai-dental',
-    title: 'AI Dental Platform',
-    description: 'An AI-first operating layer for dental workflows, reducing manual coordination across patient communication, scheduling, and operational follow-through.',
-    longDesc: 'Unified automation, communication, and data flow into one product surface for a faster care-team workflow.',
-    tags: ['Next.js', 'Node.js', 'Supabase', 'AI workflows', 'Realtime'],
+    id: "ai-dental",
+    title: "AI Dental Platform",
+    description:
+      "An AI-first operating layer for dental workflows, reducing manual coordination across patient communication, scheduling, and operational follow-through.",
+    longDesc:
+      "Unified automation, communication, and data flow into one product surface for a faster care-team workflow.",
+    tags: ["Next.js", "Node.js", "Supabase", "AI workflows", "Realtime"],
     featured: true,
-    accent: 'cyan',
+    accent: "cyan",
   },
   {
-    id: 'integration-pipelines',
-    title: 'Integration Pipelines',
-    description: 'Built resilient connectors across Google, Microsoft, WhatsApp/Meta, Open Dental, and NexHealth to synchronize events across fragmented systems.',
-    longDesc: 'Turned brittle vendor-specific flows into reusable integration primitives with observability and safer retries.',
-    tags: ['OAuth', 'Webhooks', 'API orchestration', 'Event handling', 'Retry systems'],
+    id: "integration-pipelines",
+    title: "Integration Pipelines",
+    description:
+      "Built resilient connectors across Google, Microsoft, WhatsApp/Meta, Open Dental, and NexHealth to synchronize events across fragmented systems.",
+    longDesc:
+      "Turned brittle vendor-specific flows into reusable integration primitives with observability and safer retries.",
+    tags: [
+      "OAuth",
+      "Webhooks",
+      "API orchestration",
+      "Event handling",
+      "Retry systems",
+    ],
     featured: true,
-    accent: 'blue',
+    accent: "blue",
   },
   {
-    id: 'realtime-comms',
-    title: 'Real-time Communication Systems',
-    description: 'Delivered messaging and coordination systems where state changes, alerts, and user interactions needed to remain fast, traceable, and reliable.',
-    longDesc: 'Improved responsiveness while keeping event delivery and user context coherent across channels.',
-    tags: ['Realtime', 'Notifications', 'State machines', 'WebSockets', 'Queues'],
+    id: "realtime-comms",
+    title: "Real-time Communication Systems",
+    description:
+      "Delivered messaging and coordination systems where state changes, alerts, and user interactions needed to remain fast, traceable, and reliable.",
+    longDesc:
+      "Improved responsiveness while keeping event delivery and user context coherent across channels.",
+    tags: [
+      "Realtime",
+      "Notifications",
+      "State machines",
+      "WebSockets",
+      "Queues",
+    ],
     featured: false,
-    accent: 'green',
+    accent: "green",
   },
   {
-    id: 'rls-architecture',
-    title: 'Supabase + RLS Architecture',
-    description: 'Implemented tenant-aware data models with strong authorization boundaries and developer-friendly data access patterns.',
-    longDesc: 'Made secure multi-tenant behavior the default, not an afterthought, while keeping development velocity high.',
-    tags: ['Supabase', 'Postgres', 'RLS', 'Policies', 'Type-safe data access'],
+    id: "rls-architecture",
+    title: "Supabase + RLS Architecture",
+    description:
+      "Implemented tenant-aware data models with strong authorization boundaries and developer-friendly data access patterns.",
+    longDesc:
+      "Made secure multi-tenant behavior the default, not an afterthought, while keeping development velocity high.",
+    tags: ["Supabase", "Postgres", "RLS", "Policies", "Type-safe data access"],
     featured: false,
-    accent: 'purple',
+    accent: "purple",
   },
   {
-    id: 'calendar-sync',
-    title: 'Google + Microsoft Calendar Sync',
-    description: 'Designed synchronization flows between product workflows and external calendar providers so operational schedules stayed accurate across systems.',
-    longDesc: 'Reduced calendar drift and made scheduling workflows more dependable for both internal teams and end users.',
-    tags: ['Google APIs', 'Microsoft Graph', 'OAuth 2.0', 'Webhooks', 'Node.js'],
+    id: "calendar-sync",
+    title: "Google + Microsoft Calendar Sync",
+    description:
+      "Designed synchronization flows between product workflows and external calendar providers so operational schedules stayed accurate across systems.",
+    longDesc:
+      "Reduced calendar drift and made scheduling workflows more dependable for both internal teams and end users.",
+    tags: [
+      "Google APIs",
+      "Microsoft Graph",
+      "OAuth 2.0",
+      "Webhooks",
+      "Node.js",
+    ],
     featured: false,
-    accent: 'cyan',
+    accent: "cyan",
   },
   {
-    id: 'whatsapp-flows',
-    title: 'WhatsApp & Meta Messaging Flows',
-    description: 'Built messaging workflows around WhatsApp and Meta APIs to support automated and context-aware communication across customer journeys.',
-    longDesc: 'Made outbound and event-triggered communication faster to ship, easier to trace, and more tightly connected to product state.',
-    tags: ['Meta APIs', 'WhatsApp', 'Webhooks', 'Automation', 'Templates'],
+    id: "whatsapp-flows",
+    title: "WhatsApp & Meta Messaging Flows",
+    description:
+      "Built messaging workflows around WhatsApp and Meta APIs to support automated and context-aware communication across customer journeys.",
+    longDesc:
+      "Made outbound and event-triggered communication faster to ship, easier to trace, and more tightly connected to product state.",
+    tags: ["Meta APIs", "WhatsApp", "Webhooks", "Automation", "Templates"],
     featured: false,
-    accent: 'blue',
+    accent: "blue",
   },
   {
-    id: 'admin-platform',
-    title: 'Multi-tenant Admin Platform',
-    description: 'Created internal and tenant-facing administrative workflows for managing organizations, permissions, operational settings, and product controls.',
-    longDesc: 'Made the platform easier to operate at scale while keeping tenant boundaries and role clarity intact.',
-    tags: ['Next.js', 'Supabase', 'RLS', 'Admin UX', 'Role-based access'],
+    id: "admin-platform",
+    title: "Multi-tenant Admin Platform",
+    description:
+      "Created internal and tenant-facing administrative workflows for managing organizations, permissions, operational settings, and product controls.",
+    longDesc:
+      "Made the platform easier to operate at scale while keeping tenant boundaries and role clarity intact.",
+    tags: ["Next.js", "Supabase", "RLS", "Admin UX", "Role-based access"],
     featured: false,
-    accent: 'purple',
+    accent: "purple",
   },
   {
-    id: 'workflow-engine',
-    title: 'Workflow Automation Engine',
-    description: 'Built reusable trigger-action pipelines for operational automation so teams could orchestrate follow-up, notifications, and system responses.',
-    longDesc: 'Turned one-off business logic into reusable automation capabilities that could power multiple product surfaces.',
-    tags: ['Node.js', 'Queues', 'Event-driven systems', 'Automation', 'Retries'],
+    id: "workflow-engine",
+    title: "Workflow Automation Engine",
+    description:
+      "Built reusable trigger-action pipelines for operational automation so teams could orchestrate follow-up, notifications, and system responses.",
+    longDesc:
+      "Turned one-off business logic into reusable automation capabilities that could power multiple product surfaces.",
+    tags: [
+      "Node.js",
+      "Queues",
+      "Event-driven systems",
+      "Automation",
+      "Retries",
+    ],
     featured: false,
-    accent: 'green',
+    accent: "green",
   },
   {
-    id: 'ops-dashboard',
-    title: 'Realtime Ops Dashboard',
-    description: 'Delivered a live operational dashboard for tracking communication status, workflow progress, and system-level activity in one responsive interface.',
-    longDesc: 'Gave teams faster visibility into ongoing work, making it easier to spot issues and act before they cascaded.',
-    tags: ['React', 'Next.js', 'Realtime', 'Dashboards', 'Operational UX'],
+    id: "ops-dashboard",
+    title: "Realtime Ops Dashboard",
+    description:
+      "Delivered a live operational dashboard for tracking communication status, workflow progress, and system-level activity in one responsive interface.",
+    longDesc:
+      "Gave teams faster visibility into ongoing work, making it easier to spot issues and act before they cascaded.",
+    tags: ["React", "Next.js", "Realtime", "Dashboards", "Operational UX"],
     featured: false,
-    accent: 'cyan',
+    accent: "cyan",
   },
   {
-    id: 'api-refactors',
-    title: 'API & Domain Layer Refactors',
-    description: 'Refactored backend modules to improve maintainability, reduce coupling, and support larger product scope without constant rewrites.',
-    longDesc: 'Made feature delivery more sustainable by improving internal system structure and reducing accidental complexity.',
-    tags: ['C#', '.NET', 'OOP', 'SOLID', 'Refactoring'],
+    id: "api-refactors",
+    title: "API & Domain Layer Refactors",
+    description:
+      "Refactored backend modules to improve maintainability, reduce coupling, and support larger product scope without constant rewrites.",
+    longDesc:
+      "Made feature delivery more sustainable by improving internal system structure and reducing accidental complexity.",
+    tags: ["C#", ".NET", "OOP", "SOLID", "Refactoring"],
     featured: false,
-    accent: 'blue',
+    accent: "blue",
   },
   {
-    id: 'data-normalization',
-    title: 'Cross-system Data Normalization',
-    description: 'Built normalization layers that transformed inconsistent third-party data into stable internal models for product use.',
-    longDesc: 'Reduced downstream complexity by ensuring product logic consumed consistent internal objects instead of vendor-specific payloads.',
-    tags: ['Data Mapping', 'Integrations', 'Node.js', 'TypeScript', 'Validation'],
+    id: "data-normalization",
+    title: "Cross-system Data Normalization",
+    description:
+      "Built normalization layers that transformed inconsistent third-party data into stable internal models for product use.",
+    longDesc:
+      "Reduced downstream complexity by ensuring product logic consumed consistent internal objects instead of vendor-specific payloads.",
+    tags: [
+      "Data Mapping",
+      "Integrations",
+      "Node.js",
+      "TypeScript",
+      "Validation",
+    ],
     featured: false,
-    accent: 'purple',
+    accent: "purple",
   },
-]
+];
 ```
 
 ### src/data/skills.ts
+
 ```typescript
 export interface SkillCluster {
-  id: string
-  label: string
-  icon: string
-  accent: string
-  glowClass: string
-  tags: string[]
+  id: string;
+  label: string;
+  icon: string;
+  accent: string;
+  glowClass: string;
+  tags: string[];
 }
 
 export const skillClusters: SkillCluster[] = [
   {
-    id: 'frontend',
-    label: 'Frontend',
-    icon: '⚡',
-    accent: 'cyan',
-    glowClass: 'glass-cyan',
-    tags: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'Framer Motion', 'Responsive UI', 'Component Architecture', 'Performance Optimization', 'UX Systems'],
+    id: "frontend",
+    label: "Frontend",
+    icon: "⚡",
+    accent: "cyan",
+    glowClass: "glass-cyan",
+    tags: [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "Framer Motion",
+      "Responsive UI",
+      "Component Architecture",
+      "Performance Optimization",
+      "UX Systems",
+    ],
   },
   {
-    id: 'backend',
-    label: 'Backend',
-    icon: '⚙️',
-    accent: 'blue',
-    glowClass: 'glass-blue',
-    tags: ['Node.js', 'Express.js', 'C#', '.NET', 'OOP', 'REST APIs', 'PostgresSQL', 'Supabase', 'Webhooks', 'Queue-driven automation', 'Authentication', 'Authorization', 'Background Jobs'],
+    id: "backend",
+    label: "Backend",
+    icon: "⚙️",
+    accent: "blue",
+    glowClass: "glass-blue",
+    tags: [
+      "Node.js",
+      "Express.js",
+      "C#",
+      ".NET",
+      "OOP",
+      "REST APIs",
+      "PostgresSQL",
+      "Supabase",
+      "Webhooks",
+      "Queue-driven automation",
+      "Authentication",
+      "Authorization",
+      "Background Jobs",
+    ],
   },
   {
-    id: 'cloud',
-    label: 'Cloud',
-    icon: '☁️',
-    accent: 'purple',
-    glowClass: 'glass-purple',
-    tags: ['RLS', 'Serverless', 'Observability', 'Caching', 'Edge-ready architecture', 'Multi-tenant Systems', 'Scalable Architecture', 'Monitoring', 'Deployment Pipelines'],
+    id: "cloud",
+    label: "Cloud",
+    icon: "☁️",
+    accent: "purple",
+    glowClass: "glass-purple",
+    tags: [
+      "RLS",
+      "Serverless",
+      "Observability",
+      "Caching",
+      "Edge-ready architecture",
+      "Multi-tenant Systems",
+      "Scalable Architecture",
+      "Monitoring",
+      "Deployment Pipelines",
+    ],
   },
   {
-    id: 'integrations',
-    label: 'Integrations',
-    icon: '🔗',
-    accent: 'green',
-    glowClass: 'glass-green',
-    tags: ['Google APIs', 'Microsoft APIs', 'OpenAI APIs', 'Meta APIs', 'Open Dental', 'NexHealth', 'NetSuite APIs', 'OAuth 2.0', 'Webhook Orchestration', 'API Normalization', 'Retry Logic', 'Event-driven Integrations'],
+    id: "integrations",
+    label: "Integrations",
+    icon: "🔗",
+    accent: "green",
+    glowClass: "glass-green",
+    tags: [
+      "Google APIs",
+      "Microsoft APIs",
+      "OpenAI APIs",
+      "Meta APIs",
+      "Open Dental",
+      "NexHealth",
+      "NetSuite APIs",
+      "OAuth 2.0",
+      "Webhook Orchestration",
+      "API Normalization",
+      "Retry Logic",
+      "Event-driven Integrations",
+    ],
   },
   {
-    id: 'principles',
-    label: 'Engineering Principles',
-    icon: '🧠',
-    accent: 'orange',
-    glowClass: 'glass-orange',
-    tags: ['SOLID Principles', 'Design Patterns', 'Clean Architecture', 'Domain Modeling', 'Scalable System Design', 'Separation of Concerns', 'Code Review', 'Debugging', 'Refactoring', 'Problem Solving'],
+    id: "principles",
+    label: "Engineering Principles",
+    icon: "🧠",
+    accent: "orange",
+    glowClass: "glass-orange",
+    tags: [
+      "SOLID Principles",
+      "Design Patterns",
+      "Clean Architecture",
+      "Domain Modeling",
+      "Scalable System Design",
+      "Separation of Concerns",
+      "Code Review",
+      "Debugging",
+      "Refactoring",
+      "Problem Solving",
+    ],
   },
-]
+];
 
 export const allTechForTicker = [
-  'Next.js', 'React', 'TypeScript', 'Node.js', 'Express.js', 'C#', '.NET',
-  'Supabase', 'PostgreSQL', 'Tailwind CSS', 'Framer Motion', 'OAuth 2.0',
-  'REST APIs', 'WebSockets', 'Queues', 'RLS', 'Serverless', 'OpenAI APIs',
-  'Google APIs', 'Microsoft APIs', 'Meta APIs', 'Webhooks', 'SOLID', 'OOP',
-  'Clean Architecture', 'Domain Modeling', 'Caching', 'Observability',
-]
+  "Next.js",
+  "React",
+  "TypeScript",
+  "Node.js",
+  "Express.js",
+  "C#",
+  ".NET",
+  "Supabase",
+  "PostgreSQL",
+  "Tailwind CSS",
+  "Framer Motion",
+  "OAuth 2.0",
+  "REST APIs",
+  "WebSockets",
+  "Queues",
+  "RLS",
+  "Serverless",
+  "OpenAI APIs",
+  "Google APIs",
+  "Microsoft APIs",
+  "Meta APIs",
+  "Webhooks",
+  "SOLID",
+  "OOP",
+  "Clean Architecture",
+  "Domain Modeling",
+  "Caching",
+  "Observability",
+];
 ```
 
 ### src/data/experience.ts
+
 ```typescript
 export interface Experience {
-  company: string
-  role: string
-  period: string
-  location: string
-  current: boolean
-  accentColor: string
-  bullets: string[]
+  company: string;
+  role: string;
+  period: string;
+  location: string;
+  current: boolean;
+  accentColor: string;
+  bullets: string[];
 }
 
 export const experiences: Experience[] = [
   {
-    company: 'Invira Health',
-    role: 'Founding Software Engineer',
-    period: 'Mar 2025 – Current',
-    location: 'Atlanta, Georgia — Remote',
+    company: "Invira Health",
+    role: "Founding Software Engineer",
+    period: "Mar 2025 – Current",
+    location: "Atlanta, Georgia — Remote",
     current: true,
-    accentColor: 'cyan',
+    accentColor: "cyan",
     bullets: [
-      'Built AI-first automation capabilities tied to real operational outcomes.',
-      'Owned full-stack delivery across product UX, APIs, data models, and infrastructure decisions.',
-      'Established patterns for secure multi-tenant architecture and integration reliability.',
+      "Built AI-first automation capabilities tied to real operational outcomes.",
+      "Owned full-stack delivery across product UX, APIs, data models, and infrastructure decisions.",
+      "Established patterns for secure multi-tenant architecture and integration reliability.",
     ],
   },
   {
-    company: 'Capsitech',
-    role: 'Software Development Engineer',
-    period: 'Apr 2022 – Nov 2024',
-    location: 'Jodhpur',
+    company: "Capsitech",
+    role: "Software Development Engineer",
+    period: "Apr 2022 – Nov 2024",
+    location: "Jodhpur",
     current: false,
-    accentColor: 'blue',
+    accentColor: "blue",
     bullets: [
-      'Delivered production-ready features across frontend and backend surfaces.',
-      'Grew deeper expertise in API design, debugging, and iterative product improvement.',
-      'Contributed to systems that required both technical correctness and user empathy.',
+      "Delivered production-ready features across frontend and backend surfaces.",
+      "Grew deeper expertise in API design, debugging, and iterative product improvement.",
+      "Contributed to systems that required both technical correctness and user empathy.",
     ],
   },
   {
-    company: 'Amit Electric',
-    role: 'PLC Engineer',
-    period: 'Apr 2021 – Mar 2022',
-    location: 'Bilara',
+    company: "Amit Electric",
+    role: "PLC Engineer",
+    period: "Apr 2021 – Mar 2022",
+    location: "Bilara",
     current: false,
-    accentColor: 'purple',
+    accentColor: "purple",
     bullets: [
-      'Developed a strong instinct for system behavior, fault handling, and operational clarity.',
-      'Built the bridge from physical systems thinking into modern software architecture.',
-      'Carried a practical engineering mindset into every later software role.',
+      "Developed a strong instinct for system behavior, fault handling, and operational clarity.",
+      "Built the bridge from physical systems thinking into modern software architecture.",
+      "Carried a practical engineering mindset into every later software role.",
     ],
   },
-]
+];
 ```
 
 ---
@@ -685,33 +949,42 @@ export const experiences: Experience[] = [
 ## 3. Component Templates
 
 ### Card3D.tsx
+
 ```tsx
-'use client'
-import { useRef, useCallback, ReactNode } from 'react'
+"use client";
+import { useRef, useCallback, ReactNode } from "react";
 
 interface Card3DProps {
-  children: ReactNode
-  className?: string
-  glowColor?: string
+  children: ReactNode;
+  className?: string;
+  glowColor?: string;
 }
 
-export function Card3D({ children, className = '', glowColor = 'rgba(0,212,255,0.2)' }: Card3DProps) {
-  const ref = useRef<HTMLDivElement>(null)
+export function Card3D({
+  children,
+  className = "",
+  glowColor = "rgba(0,212,255,0.2)",
+}: Card3DProps) {
+  const ref = useRef<HTMLDivElement>(null);
 
-  const onMouseMove = useCallback((e: React.MouseEvent<HTMLDivElement>) => {
-    if (!ref.current) return
-    const rect = ref.current.getBoundingClientRect()
-    const x = (e.clientX - rect.left) / rect.width - 0.5
-    const y = (e.clientY - rect.top) / rect.height - 0.5
-    ref.current.style.transform = `perspective(1000px) rotateY(${x * 12}deg) rotateX(${-y * 12}deg) translateZ(8px)`
-    ref.current.style.boxShadow = `0 25px 60px ${glowColor}`
-  }, [glowColor])
+  const onMouseMove = useCallback(
+    (e: React.MouseEvent<HTMLDivElement>) => {
+      if (!ref.current) return;
+      const rect = ref.current.getBoundingClientRect();
+      const x = (e.clientX - rect.left) / rect.width - 0.5;
+      const y = (e.clientY - rect.top) / rect.height - 0.5;
+      ref.current.style.transform = `perspective(1000px) rotateY(${x * 12}deg) rotateX(${-y * 12}deg) translateZ(8px)`;
+      ref.current.style.boxShadow = `0 25px 60px ${glowColor}`;
+    },
+    [glowColor],
+  );
 
   const onMouseLeave = useCallback(() => {
-    if (!ref.current) return
-    ref.current.style.transform = 'perspective(1000px) rotateY(0deg) rotateX(0deg) translateZ(0px)'
-    ref.current.style.boxShadow = ''
-  }, [])
+    if (!ref.current) return;
+    ref.current.style.transform =
+      "perspective(1000px) rotateY(0deg) rotateX(0deg) translateZ(0px)";
+    ref.current.style.boxShadow = "";
+  }, []);
 
   return (
     <div
@@ -719,39 +992,52 @@ export function Card3D({ children, className = '', glowColor = 'rgba(0,212,255,0
       onMouseMove={onMouseMove}
       onMouseLeave={onMouseLeave}
       className={`card-3d ${className}`}
-      style={{ transition: 'transform 0.35s cubic-bezier(0.23,1,0.32,1), box-shadow 0.35s ease' }}
+      style={{
+        transition:
+          "transform 0.35s cubic-bezier(0.23,1,0.32,1), box-shadow 0.35s ease",
+      }}
     >
       {children}
     </div>
-  )
+  );
 }
 ```
 
 ### SectionReveal.tsx
+
 ```tsx
-'use client'
-import { useEffect, useRef, ReactNode } from 'react'
+"use client";
+import { useEffect, useRef, ReactNode } from "react";
 
 interface SectionRevealProps {
-  children: ReactNode
-  className?: string
-  delay?: number
+  children: ReactNode;
+  className?: string;
+  delay?: number;
 }
 
-export function SectionReveal({ children, className = '', delay = 0 }: SectionRevealProps) {
-  const ref = useRef<HTMLDivElement>(null)
+export function SectionReveal({
+  children,
+  className = "",
+  delay = 0,
+}: SectionRevealProps) {
+  const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const el = ref.current
-    if (!el) return
+    const el = ref.current;
+    if (!el) return;
 
     const observer = new IntersectionObserver(
-      ([entry]) => { if (entry.isIntersecting) { el.classList.add('visible'); observer.unobserve(el) } },
-      { threshold: 0.15 }
-    )
-    observer.observe(el)
-    return () => observer.disconnect()
-  }, [])
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          el.classList.add("visible");
+          observer.unobserve(el);
+        }
+      },
+      { threshold: 0.15 },
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
 
   return (
     <div
@@ -761,35 +1047,36 @@ export function SectionReveal({ children, className = '', delay = 0 }: SectionRe
     >
       {children}
     </div>
-  )
+  );
 }
 ```
 
 ### TerminalBlock.tsx
+
 ```tsx
-'use client'
-import { useEffect, useState } from 'react'
+"use client";
+import { useEffect, useState } from "react";
 
 const lines = [
-  { key: 'name',     value: 'Sunil Jangid',                          accent: false },
-  { key: 'role',     value: 'Founding Software Engineer',             accent: false },
-  { key: 'location', value: 'Jodhpur, Rajasthan, India',              accent: false },
-  { key: 'focus',    value: 'AI · Integrations · Multi-tenant',       accent: true  },
-  { key: 'status',   value: 'Open to the right opportunities',        accent: true  },
-]
+  { key: "name", value: "Sunil Jangid", accent: false },
+  { key: "role", value: "Founding Software Engineer", accent: false },
+  { key: "location", value: "Jodhpur, Rajasthan, India", accent: false },
+  { key: "focus", value: "AI · Integrations · Multi-tenant", accent: true },
+  { key: "status", value: "Open to the right opportunities", accent: true },
+];
 
 export function TerminalBlock() {
-  const [visibleLines, setVisibleLines] = useState(0)
+  const [visibleLines, setVisibleLines] = useState(0);
 
   useEffect(() => {
-    let i = 0
+    let i = 0;
     const interval = setInterval(() => {
-      i++
-      setVisibleLines(i)
-      if (i >= lines.length) clearInterval(interval)
-    }, 300)
-    return () => clearInterval(interval)
-  }, [])
+      i++;
+      setVisibleLines(i);
+      if (i >= lines.length) clearInterval(interval);
+    }, 300);
+    return () => clearInterval(interval);
+  }, []);
 
   return (
     <div className="terminal">
@@ -804,7 +1091,9 @@ export function TerminalBlock() {
           <span className="terminal-key">❯</span>
           <span className="terminal-key">{line.key}</span>
           <span className="terminal-arrow">→</span>
-          <span className={line.accent ? 'terminal-value-accent' : 'terminal-value'}>
+          <span
+            className={line.accent ? "terminal-value-accent" : "terminal-value"}
+          >
             {line.value}
           </span>
         </div>
@@ -816,48 +1105,61 @@ export function TerminalBlock() {
         </div>
       )}
     </div>
-  )
+  );
 }
 ```
 
 ### CountUp.tsx
+
 ```tsx
-'use client'
-import { useEffect, useRef, useState } from 'react'
+"use client";
+import { useEffect, useRef, useState } from "react";
 
 interface CountUpProps {
-  target: number
-  suffix?: string
-  duration?: number
+  target: number;
+  suffix?: string;
+  duration?: number;
 }
 
-export function CountUp({ target, suffix = '', duration = 1500 }: CountUpProps) {
-  const [count, setCount] = useState(0)
-  const ref = useRef<HTMLSpanElement>(null)
-  const started = useRef(false)
+export function CountUp({
+  target,
+  suffix = "",
+  duration = 1500,
+}: CountUpProps) {
+  const [count, setCount] = useState(0);
+  const ref = useRef<HTMLSpanElement>(null);
+  const started = useRef(false);
 
   useEffect(() => {
-    const el = ref.current
-    if (!el) return
-    const observer = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting && !started.current) {
-        started.current = true
-        const start = performance.now()
-        const tick = (now: number) => {
-          const p = Math.min((now - start) / duration, 1)
-          const ease = 1 - Math.pow(1 - p, 3)
-          setCount(Math.round(ease * target))
-          if (p < 1) requestAnimationFrame(tick)
+    const el = ref.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting && !started.current) {
+          started.current = true;
+          const start = performance.now();
+          const tick = (now: number) => {
+            const p = Math.min((now - start) / duration, 1);
+            const ease = 1 - Math.pow(1 - p, 3);
+            setCount(Math.round(ease * target));
+            if (p < 1) requestAnimationFrame(tick);
+          };
+          requestAnimationFrame(tick);
+          observer.unobserve(el);
         }
-        requestAnimationFrame(tick)
-        observer.unobserve(el)
-      }
-    }, { threshold: 0.5 })
-    observer.observe(el)
-    return () => observer.disconnect()
-  }, [target, duration])
+      },
+      { threshold: 0.5 },
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [target, duration]);
 
-  return <span ref={ref}>{count}{suffix}</span>
+  return (
+    <span ref={ref}>
+      {count}
+      {suffix}
+    </span>
+  );
 }
 ```
 
@@ -866,6 +1168,7 @@ export function CountUp({ target, suffix = '', duration = 1500 }: CountUpProps) 
 ## 4. Section-Specific Component Patterns
 
 ### Hero Stats Row
+
 ```tsx
 const stats = [
   { value: 3, suffix: '+', label: 'Years Building' },
@@ -887,34 +1190,47 @@ const stats = [
 ```
 
 ### Project Card Pattern
+
 ```tsx
 <Card3D className="glass glass-hover glass-cyan p-6 rounded-xl">
   <div className="text-mono text-muted text-xs mb-4">Case study</div>
   <h3 className="text-display text-xl mb-3">{project.title}</h3>
-  <p className="text-secondary text-sm leading-relaxed mb-4">{project.description}</p>
+  <p className="text-secondary text-sm leading-relaxed mb-4">
+    {project.description}
+  </p>
   <div className="flex flex-wrap gap-2 mt-auto">
-    {project.tags.map(tag => (
-      <span key={tag} className="tech-badge tech-badge-cyan">{tag}</span>
+    {project.tags.map((tag) => (
+      <span key={tag} className="tech-badge tech-badge-cyan">
+        {tag}
+      </span>
     ))}
   </div>
 </Card3D>
 ```
 
 ### Experience Timeline Card Pattern
+
 ```tsx
 <div className="timeline-container">
   <div className="timeline-line" />
   {experiences.map((exp, i) => (
     <SectionReveal key={exp.company} delay={i * 150}>
       <div className="relative mb-12">
-        <div className={`timeline-dot ${exp.current ? 'active' : ''}`} />
+        <div className={`timeline-dot ${exp.current ? "active" : ""}`} />
         <Card3D className={`glass glass-${exp.accentColor} p-6 rounded-xl`}>
           <div className="flex items-center justify-between mb-2">
             <h3 className="text-display text-xl">{exp.company}</h3>
-            {exp.current && <span className="live-badge"><span className="live-dot"/><span>CURRENT</span></span>}
+            {exp.current && (
+              <span className="live-badge">
+                <span className="live-dot" />
+                <span>CURRENT</span>
+              </span>
+            )}
           </div>
           <div className="text-mono text-muted text-sm mb-1">{exp.role}</div>
-          <div className="text-mono text-muted text-xs mb-4">{exp.period} · {exp.location}</div>
+          <div className="text-mono text-muted text-xs mb-4">
+            {exp.period} · {exp.location}
+          </div>
           <ul className="space-y-2">
             {exp.bullets.map((b, j) => (
               <li key={j} className="flex gap-2 text-sm text-secondary">
@@ -931,6 +1247,7 @@ const stats = [
 ```
 
 ### Architecture Flow Pattern
+
 ```tsx
 const stages = [
   { num: '01', title: 'Ingress', desc: 'External systems emit events through APIs, webhooks, calendar updates, and messaging callbacks.' },
@@ -1046,21 +1363,35 @@ export function GitHubSection() {
 ```css
 /* Mobile: stack everything, disable 3D tilts */
 @media (max-width: 768px) {
-  .card-3d:hover { transform: none; }
-  .card-3d { transition: opacity 0.3s ease; }
-  :root { --section-padding: 80px 0; }
+  .card-3d:hover {
+    transform: none;
+  }
+  .card-3d {
+    transition: opacity 0.3s ease;
+  }
+  :root {
+    --section-padding: 80px 0;
+  }
 }
 
 /* Tablet: 2-column grids */
 @media (min-width: 768px) and (max-width: 1024px) {
-  .skills-grid { grid-template-columns: repeat(2, 1fr); }
-  .projects-grid { grid-template-columns: repeat(2, 1fr); }
+  .skills-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .projects-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
 
 /* Desktop: full 3-column layouts */
 @media (min-width: 1024px) {
-  .skills-grid { grid-template-columns: repeat(3, 1fr); }
-  .projects-grid { grid-template-columns: repeat(3, 1fr); }
+  .skills-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .projects-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
 }
 ```
 

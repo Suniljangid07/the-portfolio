@@ -1,0 +1,203 @@
+main .panel:has(.raidBook) {
+  background:
+    radial-gradient(ellipse at top right, #30235788, transparent 65%),
+    linear-gradient(115deg, #071324, #101329);
+}
+.raidBook {
+  padding-bottom: 55px;
+  --accent: #74ebff;
+}
+.raidBar,
+.raidBar span,
+.raidBar button,
+.raidStory a,
+.raidTag,
+.raidFoot,
+.raidStack {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.raidBar {
+  justify-content: space-between;
+  padding-bottom: 16px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid #34415a;
+  flex-wrap: wrap;
+}
+.raidBar strong {
+  font-size: 18px;
+}
+.raidBar span,
+.raidTag,
+.raidFoot small {
+  font: 700 12px monospace;
+  color: var(--accent);
+}
+.raidBar progress {
+  width: 95px;
+  height: 7px;
+  accent-color: var(--accent);
+}
+.raidDeck {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+.raidDeck button,
+.raidContent {
+  --wash: color-mix(in srgb, var(--accent) 12%, #0f1930);
+  background: radial-gradient(ellipse at left top, var(--wash), #101a31 72%);
+  border: 1px solid color-mix(in srgb, var(--accent) 30%, #172442);
+  border-top: 3px solid var(--accent);
+  border-radius: 14px;
+  clip-path: none;
+  padding: clamp(16px, 1.65vw, 26px);
+  box-shadow: 0 6px 0 #050c1b;
+}
+.raidDeck button {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  gap: 10px;
+  text-transform: none;
+  letter-spacing: normal;
+  color: #cddbed;
+  font:
+    16px/1.45 Arial,
+    sans-serif;
+}
+.raidDeck button:is(:hover, :focus-visible) {
+  background: var(--wash);
+  border-color: var(--accent);
+  transform: translateY(-3px);
+}
+.raidTag {
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+}
+.raidTag svg {
+  width: 36px;
+  height: 36px;
+  padding: 7px;
+  border-radius: 9px;
+  background: #050f2380;
+  border: 1px solid currentColor;
+}
+.raidDeck strong {
+  font: 800 clamp(21px, 2vw, 30px)/1.15 system-ui;
+  color: white;
+  letter-spacing: -0.03em;
+}
+.raidFoot {
+  margin-top: auto;
+  padding-top: 14px;
+  width: 100%;
+  color: var(--accent);
+  font:
+    bold 14px Arial,
+    sans-serif;
+}
+.raidFoot small {
+  margin-left: auto;
+  color: #ffcf79;
+}
+.raidBar button,
+.raidStory a {
+  clip-path: none;
+  color: var(--accent);
+  background: transparent;
+  border: none;
+  padding: 6px 0;
+  letter-spacing: 0;
+  text-transform: none;
+  font:
+    bold 15px Arial,
+    sans-serif;
+  text-decoration: none;
+}
+.raidBar button:hover,
+.raidStory a:hover {
+  background: none;
+  color: white;
+  text-decoration: underline;
+}
+.raidContent {
+  display: grid;
+  grid-template-columns: 2fr 3fr;
+  gap: 4vw;
+  padding: clamp(20px, 3vw, 44px);
+  margin-bottom: 24px;
+}
+.raidContent h3 {
+  font-size: clamp(30px, 3vw, 46px);
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+  outline: none;
+}
+.raidContent h4 {
+  font-size: 18px;
+  color: var(--accent);
+  margin: 0 0 8px;
+}
+.raidContent p,
+.raidContent li,
+.raidBook .duel p {
+  font:
+    17px/1.55 Arial,
+    sans-serif;
+  color: #d3dff0;
+  margin: 0 0 18px;
+}
+.raidContent > div:first-child p {
+  font-size: 20px;
+  color: white;
+}
+.raidContent ul {
+  list-style: disc;
+  padding-left: 20px;
+  margin: 0;
+}
+.raidContent li::marker {
+  color: var(--accent);
+}
+.raidStack {
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.raidStack span {
+  padding: 6px 10px;
+  background: #071126;
+  border: 1px solid #394863;
+  border-radius: 6px;
+  font:
+    14px Arial,
+    sans-serif;
+}
+@media (max-width: 1000px) {
+  .raidDeck {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 740px) {
+  .raidContent,
+  .raidDeck {
+    grid-template-columns: 1fr;
+  }
+  .raidBar button {
+    font-size: 13px;
+  }
+  .raidBar progress {
+    width: 66px;
+  }
+  .raidContent {
+    gap: 24px;
+  }
+  .raidBar strong {
+    font-size: 16px;
+  }
+  .raidDeck button {
+    gap: 7px;
+  }
+}

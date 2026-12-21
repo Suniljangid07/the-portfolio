@@ -24,12 +24,12 @@ If you are unsure whether a change affects the background animation, **don't mak
 
 ## How to Read the Project Files
 
-| File | Purpose |
-|------|---------|
+| File        | Purpose                                                                                                                             |
+| ----------- | ----------------------------------------------------------------------------------------------------------------------------------- |
 | `PROMPT.md` | The full design specification — what to build, how each section should look, the color system, motion system, and content inventory |
-| `AGENT.md` | The execution playbook — ordered steps, rules, error recovery, completion criteria |
-| `CODEX.md` | Code reference — CSS tokens, TypeScript schemas, component templates, data files |
-| `claude.md` | This file — reasoning principles, behavior rules, decision heuristics |
+| `AGENT.md`  | The execution playbook — ordered steps, rules, error recovery, completion criteria                                                  |
+| `CODEX.md`  | Code reference — CSS tokens, TypeScript schemas, component templates, data files                                                    |
+| `claude.md` | This file — reasoning principles, behavior rules, decision heuristics                                                               |
 
 Read all four before writing a single line of code.
 
@@ -62,18 +62,23 @@ When making any decision, ask in this order:
 ## Style Rules
 
 ### Dark theme always
+
 Every surface uses dark backgrounds. No light sections. No white backgrounds anywhere on the page.
 
 ### Glass over solid
+
 Prefer `backdrop-filter: blur()` glass surfaces over opaque ones for cards. Exception: the terminal block, which should be near-black (`rgba(5,5,8,0.95)`).
 
 ### Monospace for labels
+
 All section labels, tech tags, terminal content, dates, and status indicators use `--font-mono`. Display headings use `--font-display`. Body copy uses `--font-body`.
 
 ### 3D is the default
+
 Every card, panel, or interactive element should have 3D hover behavior unless it's inline text. Use `use3DTilt` hook or the CSS `.card-3d` pattern from CODEX.md.
 
 ### Cyan is the primary accent
+
 When in doubt about which accent color to use, use cyan (`#00d4ff`). Blue, purple, green, and orange are secondary accents for skill categories and company colors.
 
 ---
@@ -81,22 +86,26 @@ When in doubt about which accent color to use, use cyan (`#00d4ff`). Blue, purpl
 ## Code Quality Standards
 
 ### TypeScript
+
 - All data has typed interfaces (see CODEX.md schemas)
 - No `any` types — use `unknown` and narrow, or define proper types
 - Props interfaces for every component
 
 ### React
+
 - `'use client'` on every component that uses hooks or event handlers
 - `React.memo()` on list item components that receive primitive props
 - Keys must be stable (use IDs, not array indices for dynamic lists)
 
 ### Performance
+
 - Images: use `next/image` with proper `width`, `height`, `alt`
 - Fonts: use `next/font/google` (already in layout.tsx)
 - Animations: use `will-change: transform` on 3D card elements
 - Intersection Observer: clean up in `useEffect` return
 
 ### Accessibility
+
 - All `<a>` elements have descriptive text or `aria-label`
 - All interactive elements are keyboard reachable
 - All images have `alt` text
@@ -108,23 +117,27 @@ When in doubt about which accent color to use, use cyan (`#00d4ff`). Blue, purpl
 ## What to Do When Stuck
 
 ### If a component breaks the build
+
 1. Read the full TypeScript error message
 2. Check that `'use client'` is present if the component uses hooks
 3. Check that all imports are correct (especially from local paths)
 4. Check that all required props are passed
 
 ### If a visual doesn't look right
+
 1. Check z-index (background animation at z-0, content at z-10+)
 2. Check `overflow: hidden` on parents — it clips 3D transforms; use `overflow: visible`
 3. Check `perspective` is on the parent, not the element itself (or use the inline style approach in Card3D)
 4. Check that `backdrop-filter` is supported (add `-webkit-backdrop-filter` too)
 
 ### If the animation feels wrong
+
 - Entrance animations: use `cubic-bezier(0.16, 1, 0.3, 1)` (spring-like easeOut)
 - 3D hover: use `cubic-bezier(0.23, 1, 0.32, 1)` (slightly stiffer spring)
 - Number counters: use `easeOutCubic`: `1 - Math.pow(1 - progress, 3)`
 
 ### If GitHub API rate-limits
+
 The fetch will fail silently. The component shows `fallbackRepos` from `src/data/githubFallback.ts` instead. Never throw errors to the user for the GitHub section.
 
 ---
@@ -148,7 +161,7 @@ The owner chose the 3D dark aesthetic deliberately. Honor that choice in every d
 ```
 Content:
 ☐ All 11 projects present with correct names, descriptions, tags
-☐ All 5 skill clusters present with all tech tags  
+☐ All 5 skill clusters present with all tech tags
 ☐ All 3 experience roles present with correct dates/bullets
 ☐ All 4 architecture stages present
 ☐ Hero copy accurate
@@ -170,7 +183,7 @@ Motion:
 
 Code quality:
 ☐ npm run build passes
-☐ npm run lint passes  
+☐ npm run lint passes
 ☐ No console errors
 ☐ No missing key props
 ☐ All interactive elements have proper labels
