@@ -147,12 +147,7 @@ export function avenue(scene: T.Scene, block: Block) {
       c.fillRect(0, 354, 512, 158);
       c.fillStyle = hue;
       c.font = "italic 1000 88px Arial";
-      c.fillText(
-        zones[i + 1].toUpperCase(),
-        256,
-        443,
-        470,
-      );
+      c.fillText(zones[i + 1].toUpperCase(), 256, 443, 470);
       c.font = "bold 20px monospace";
       c.fillStyle = "#ffffff";
       c.fillText(

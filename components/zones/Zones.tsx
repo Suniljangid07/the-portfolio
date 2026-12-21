@@ -96,7 +96,7 @@ function Comms({ g }: { g: Game }) {
         );
         if (!response.ok) throw new Error("GitHub unavailable");
         const rows: PublicRepo[] = await response.json();
-        
+
         owned.push(...rows);
         // owned.push(
         //   ...rows.filter(
@@ -204,8 +204,7 @@ function Comms({ g }: { g: Game }) {
       </div>
       <details className="relayRepos" open>
         <summary>
-          <FaGithub />{" "}
-          Recently updated repositories
+          <FaGithub /> Recently updated repositories
         </summary>
         <div>
           {repos === null ? (
@@ -214,13 +213,20 @@ function Comms({ g }: { g: Game }) {
             <p role="status">Couldn’t load repositories from GitHub.</p>
           ) : !repos.length ? (
             <p>No original public repositories found.</p>
-          ) : repos.map((r) => (
-            <a key={r.name} href={r.html_url} target="_blank" rel="noreferrer">
-              <strong>{r.name} ↗</strong>
-              <small>{r.language}</small>
-              {r.description}
-            </a>
-          ))}
+          ) : (
+            repos.map((r) => (
+              <a
+                key={r.name}
+                href={r.html_url}
+                target="_blank"
+                rel="noreferrer"
+              >
+                <strong>{r.name} ↗</strong>
+                <small>{r.language}</small>
+                {r.description}
+              </a>
+            ))
+          )}
         </div>
       </details>
     </div>

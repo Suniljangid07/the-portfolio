@@ -180,11 +180,9 @@ export function Origin({ g, express }: { g: Game; express: boolean }) {
                   {org.period}　 /　 {org.location}
                 </div>
                 <ul>
-                  {(expanded ? org.achievements : highlights).map(
-                    (x) => (
-                      <li key={x}>{x}</li>
-                    ),
-                  )}
+                  {(expanded ? org.achievements : highlights).map((x) => (
+                    <li key={x}>{x}</li>
+                  ))}
                 </ul>
               </div>
               <div className="memoryFoot">

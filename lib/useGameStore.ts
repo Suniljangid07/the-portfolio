@@ -1,12 +1,6 @@
 import { useEffect, useState } from "react";
 import { play } from "./sound-engine";
-export const zones = [
-  "Home",
-  "Experience",
-  "Skills",
-  "Projects",
-  "Contact",
-];
+export const zones = ["Home", "Experience", "Skills", "Projects", "Contact"];
 export const profileTitle = "Profile";
 export const mapTitle = "Portfolio Map";
 export const screens = {
@@ -29,8 +23,11 @@ const key = "sunil-os:v2";
 
 function loadFlags(): string[] {
   const saved = localStorage.getItem(key);
-  const flags = JSON.parse(saved ?? localStorage.getItem("sunil-os:v1") ?? "[]");
-  if (!Array.isArray(flags) || !flags.every((x) => typeof x === "string")) return [];
+  const flags = JSON.parse(
+    saved ?? localStorage.getItem("sunil-os:v1") ?? "[]",
+  );
+  if (!Array.isArray(flags) || !flags.every((x) => typeof x === "string"))
+    return [];
   if (saved !== null) return flags;
 
   // Preserve XP from retired activities without counting them as visits.
@@ -40,7 +37,8 @@ function loadFlags(): string[] {
     else if (flag === "z5") migrated.add("z4");
     else if (trophies.includes(flag) || /^[a-z]/.test(flag)) migrated.add(flag);
   }
-  if (zones.every((_, i) => migrated.has("z" + i))) migrated.add("Cartographer");
+  if (zones.every((_, i) => migrated.has("z" + i)))
+    migrated.add("Cartographer");
   return Array.from(migrated);
 }
 export function useGameStore() {

@@ -1,28 +1,28 @@
-import type { IconType } from 'react-icons';
-import { cn } from '@/lib/utils';
+import type { IconType } from "react-icons";
+import { cn } from "@/lib/utils";
 
 type TechBadgeProps = {
-    label: string;
-    icon?: IconType;
-    iconClassName?: string;
-    className?: string;
+  label: string;
+  icon?: IconType;
+  iconClassName?: string;
+  className?: string;
 };
 
 export function TechBadge({
-    label,
-    icon: Icon,
-    iconClassName,
-    className,
+  label,
+  icon: Icon,
+  iconClassName,
+  className,
 }: TechBadgeProps) {
-    return (
-        <span
-            className={cn(
-                'data-chip font-stretch-normal text-[11px] tracking-[0.22em] text-slate-200',
-                className,
-            )}
-        >
-            {Icon ? <Icon className={iconClassName} size={20} /> : null}
-            {label}
-        </span>
-    );
+  return (
+    <span
+      className={cn(
+        "data-chip font-stretch-normal text-[11px] tracking-[0.22em] text-slate-200",
+        className,
+      )}
+    >
+      {Icon ? <Icon className={iconClassName} size={20} /> : null}
+      {label}
+    </span>
+  );
 }

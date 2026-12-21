@@ -1,4 +1,11 @@
-import { Game, screens, zones, trophies, mapTitle, profileTitle } from "@/lib/useGameStore";
+import {
+  Game,
+  screens,
+  zones,
+  trophies,
+  mapTitle,
+  profileTitle,
+} from "@/lib/useGameStore";
 import {
   FiMap,
   FiLayers,
@@ -32,7 +39,8 @@ export function Hud({
         </strong>
         <span>Quest · {g.quest}</span>
         <button onClick={() => go(screens.trophies)}>
-          {trophies.filter((x) => g.flags.includes(x)).length}/{trophies.length} Trophies
+          {trophies.filter((x) => g.flags.includes(x)).length}/{trophies.length}{" "}
+          Trophies
         </button>
         <button onClick={() => go(screens.terminal)} aria-label="Terminal">
           &gt;_
@@ -42,36 +50,40 @@ export function Hud({
         </button>
       </header>
       <nav>
-        {[express ? profileTitle : zones[0], ...zones.slice(1), mapTitle].map((z, i) => {
-          const Icon = [
-            FiHome,
-            FiLayers,
-            FiGitBranch,
-            FiCrosshair,
-            FiRadio,
-            FiMap,
-          ][i];
-          return (
-            <button
-              key={z}
-              aria-pressed={zone === (express && i === 0 ? screens.dossier : i)}
-              onClick={() => {
-                if (
-                  zone === 0 &&
-                  i > 0 &&
-                  i < zones.length &&
-                  document.querySelector(".arena .markers")
-                )
-                  window.dispatchEvent(
-                    new CustomEvent("nexus-travel", { detail: i - 1 }),
-                  );
-                else go(i);
-              }}
-            >
-              <Icon />[{i === screens.map ? "M" : i + 1}] {z}
-            </button>
-          );
-        })}
+        {[express ? profileTitle : zones[0], ...zones.slice(1), mapTitle].map(
+          (z, i) => {
+            const Icon = [
+              FiHome,
+              FiLayers,
+              FiGitBranch,
+              FiCrosshair,
+              FiRadio,
+              FiMap,
+            ][i];
+            return (
+              <button
+                key={z}
+                aria-pressed={
+                  zone === (express && i === 0 ? screens.dossier : i)
+                }
+                onClick={() => {
+                  if (
+                    zone === 0 &&
+                    i > 0 &&
+                    i < zones.length &&
+                    document.querySelector(".arena .markers")
+                  )
+                    window.dispatchEvent(
+                      new CustomEvent("nexus-travel", { detail: i - 1 }),
+                    );
+                  else go(i);
+                }}
+              >
+                <Icon />[{i === screens.map ? "M" : i + 1}] {z}
+              </button>
+            );
+          },
+        )}
       </nav>
     </>
   );

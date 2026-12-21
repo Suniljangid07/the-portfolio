@@ -267,7 +267,8 @@ export function World({
         pos.y = T.MathUtils.smoothstep(Math.abs(pos.x), 7.7, 8.1) * 0.11;
         if (next !== active) {
           if (active !== -1 && next) {
-            if (position) position.current[2] = next === districts.length ? Math.PI : 0;
+            if (position)
+              position.current[2] = next === districts.length ? Math.PI : 0;
             onArrival(next);
           }
           active = next;

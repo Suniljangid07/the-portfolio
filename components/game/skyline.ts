@@ -81,7 +81,7 @@ export function skyline(el: HTMLCanvasElement, boot: boolean) {
     const color = ["#ab5275", "#713b69", "#412854", "#231c40", "#0d1229"][
       layer
     ];
-    for (let a = -50; a < w; ) {
+    for (let a = -50; a < w;) {
       const width = (18 + rand() * 62) * unit,
         far = Math.min(1, Math.abs(a - x) / (r * 1.4));
       const b =

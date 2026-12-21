@@ -4,7 +4,14 @@ import { useMemo, useRef } from "react";
 import type { Group } from "three";
 import { AdditiveBlending, Color, Vector3 } from "three";
 import { Canvas, useFrame } from "@react-three/fiber";
-import { Float, Line, Points, PointMaterial, Sphere, Stars } from "@react-three/drei";
+import {
+  Float,
+  Line,
+  Points,
+  PointMaterial,
+  Sphere,
+  Stars,
+} from "@react-three/drei";
 import { useMotionValueEvent, type MotionValue } from "framer-motion";
 
 type SceneCanvasProps = {
@@ -22,9 +29,9 @@ function createPointCloud() {
     const y = Math.sin(seed * 78.233) * 12345.6789;
     const z = Math.sin(seed * 39.425) * 98765.4321;
 
-    cloud.push(((x - Math.floor(x)) - 0.5) * 28);
-    cloud.push(((y - Math.floor(y)) - 0.5) * 82);
-    cloud.push(((z - Math.floor(z)) - 0.5) * 22);
+    cloud.push((x - Math.floor(x) - 0.5) * 28);
+    cloud.push((y - Math.floor(y) - 0.5) * 82);
+    cloud.push((z - Math.floor(z) - 0.5) * 22);
   }
 
   return new Float32Array(cloud);
@@ -49,8 +56,10 @@ function SceneContent({ scrollProgress }: SceneCanvasProps) {
     const mouseY = state.pointer.y * 0.9;
 
     state.camera.position.x += (mouseX - state.camera.position.x) * delta * 1.5;
-    state.camera.position.y += (cameraY + mouseY * 1.4 - state.camera.position.y) * delta * 1.6;
-    state.camera.position.z += (8 + Math.abs(state.pointer.x) * 0.8 - state.camera.position.z) * delta;
+    state.camera.position.y +=
+      (cameraY + mouseY * 1.4 - state.camera.position.y) * delta * 1.6;
+    state.camera.position.z +=
+      (8 + Math.abs(state.pointer.x) * 0.8 - state.camera.position.z) * delta;
 
     lookAt.set(mouseX * 0.4, cameraY, 0);
     state.camera.lookAt(lookAt);
@@ -61,7 +70,8 @@ function SceneContent({ scrollProgress }: SceneCanvasProps) {
 
     if (skillRingRef.current) {
       skillRingRef.current.rotation.y += delta * 0.28;
-      skillRingRef.current.rotation.x = Math.sin(state.clock.elapsedTime * 0.3) * 0.18;
+      skillRingRef.current.rotation.x =
+        Math.sin(state.clock.elapsedTime * 0.3) * 0.18;
     }
 
     if (architectureRef.current) {
@@ -77,7 +87,15 @@ function SceneContent({ scrollProgress }: SceneCanvasProps) {
       <directionalLight position={[3, 4, 6]} intensity={2.2} color="#79d7ff" />
       <pointLight position={[-4, -15, 4]} intensity={18} color="#5b7cff" />
       <pointLight position={[4, -44, 4]} intensity={22} color="#67f5d6" />
-      <Stars radius={100} depth={60} count={3500} factor={4} saturation={0} fade speed={1.1} />
+      <Stars
+        radius={100}
+        depth={60}
+        count={3500}
+        factor={4}
+        saturation={0}
+        fade
+        speed={1.1}
+      />
 
       <Points positions={points} stride={3} frustumCulled={false}>
         <PointMaterial
@@ -107,7 +125,9 @@ function SceneContent({ scrollProgress }: SceneCanvasProps) {
           <Float key={x} speed={1.3 + index * 0.25} floatIntensity={1.4}>
             <mesh position={[x, -1.25 + index * 0.38, -1.9 + index * 0.15]}>
               <boxGeometry args={[0.76, 0.38, 0.22]} />
-              <meshStandardMaterial color={index % 2 === 0 ? "#5b7cff" : "#67f5d6"} />
+              <meshStandardMaterial
+                color={index % 2 === 0 ? "#5b7cff" : "#67f5d6"}
+              />
             </mesh>
           </Float>
         ))}
@@ -146,10 +166,18 @@ function SceneContent({ scrollProgress }: SceneCanvasProps) {
                 <sphereGeometry args={[0.34, 24, 24]} />
                 <meshStandardMaterial
                   color={
-                    index % 3 === 0 ? "#5ce1ff" : index % 3 === 1 ? "#5b7cff" : "#67f5d6"
+                    index % 3 === 0
+                      ? "#5ce1ff"
+                      : index % 3 === 1
+                        ? "#5b7cff"
+                        : "#67f5d6"
                   }
                   emissive={
-                    index % 3 === 0 ? "#5ce1ff" : index % 3 === 1 ? "#5b7cff" : "#67f5d6"
+                    index % 3 === 0
+                      ? "#5ce1ff"
+                      : index % 3 === 1
+                        ? "#5b7cff"
+                        : "#67f5d6"
                   }
                   emissiveIntensity={0.55}
                 />
@@ -160,8 +188,24 @@ function SceneContent({ scrollProgress }: SceneCanvasProps) {
       </group>
 
       <group position={[0, sectionOffsets[3], -1]}>
-        <Line points={[[-3, 0, 0], [0, 1.4, -0.8], [3, -0.8, 0.6]]} color="#5ce1ff" lineWidth={1} />
-        <Line points={[[-2.8, -1.8, -0.4], [0, 0.2, 0.9], [2.8, 1.6, -0.3]]} color="#f48dff" lineWidth={1} />
+        <Line
+          points={[
+            [-3, 0, 0],
+            [0, 1.4, -0.8],
+            [3, -0.8, 0.6],
+          ]}
+          color="#5ce1ff"
+          lineWidth={1}
+        />
+        <Line
+          points={[
+            [-2.8, -1.8, -0.4],
+            [0, 0.2, 0.9],
+            [2.8, 1.6, -0.3],
+          ]}
+          color="#f48dff"
+          lineWidth={1}
+        />
         {[
           [-3, 0, 0],
           [0, 1.4, -0.8],
@@ -198,11 +242,19 @@ function SceneContent({ scrollProgress }: SceneCanvasProps) {
 
       <group ref={architectureRef} position={[0, sectionOffsets[5], 0]}>
         {Array.from({ length: 3 }).map((_, index) => (
-          <mesh key={index} position={[0, -index * 1.5, 0]} rotation={[0.3, index * 0.4, 0]}>
+          <mesh
+            key={index}
+            position={[0, -index * 1.5, 0]}
+            rotation={[0.3, index * 0.4, 0]}
+          >
             <torusGeometry args={[2.1 + index * 0.75, 0.08, 12, 120]} />
             <meshStandardMaterial
-              color={index === 0 ? "#5ce1ff" : index === 1 ? "#67f5d6" : "#f48dff"}
-              emissive={index === 0 ? "#5ce1ff" : index === 1 ? "#67f5d6" : "#f48dff"}
+              color={
+                index === 0 ? "#5ce1ff" : index === 1 ? "#67f5d6" : "#f48dff"
+              }
+              emissive={
+                index === 0 ? "#5ce1ff" : index === 1 ? "#67f5d6" : "#f48dff"
+              }
               emissiveIntensity={0.6}
             />
           </mesh>
@@ -216,7 +268,11 @@ function SceneContent({ scrollProgress }: SceneCanvasProps) {
           return (
             <mesh
               key={index}
-              position={[-2.4 + column * 2.4, row * -1.8, Math.sin(index) * 0.5]}
+              position={[
+                -2.4 + column * 2.4,
+                row * -1.8,
+                Math.sin(index) * 0.5,
+              ]}
               rotation={[0.3, row * 0.4, 0]}
             >
               <planeGeometry args={[1.2, 0.8]} />

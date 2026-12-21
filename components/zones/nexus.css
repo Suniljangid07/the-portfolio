@@ -1,222 +1,222 @@
 main .panel:has(.quickNexus) {
-    background:
-        radial-gradient(ellipse at 76% 37%, #07547980, transparent 46%),
-        linear-gradient(90deg, #56daff09 1px, transparent 1px) 0 0/44px 44px,
-        linear-gradient(#56daff09 1px, transparent 1px) 0 0/44px 44px,
-        #071329;
+  background:
+    radial-gradient(ellipse at 76% 37%, #07547980, transparent 46%),
+    linear-gradient(90deg, #56daff09 1px, transparent 1px) 0 0/44px 44px,
+    linear-gradient(#56daff09 1px, transparent 1px) 0 0/44px 44px,
+    #071329;
 }
 .quickNexus {
-    --ice: #63edff;
-    padding-bottom: 28px;
+  --ice: #63edff;
+  padding-bottom: 28px;
 }
 .nexusHero {
-    display: grid;
-    grid-template-columns: 58% 42%;
-    align-items: center;
-    padding: 2vh 0 4vh;
+  display: grid;
+  grid-template-columns: 58% 42%;
+  align-items: center;
+  padding: 2vh 0 4vh;
 }
 .quickNexus small {
-    color: var(--ice);
-    font: 700 12px monospace;
-    letter-spacing: 0.16em;
+  color: var(--ice);
+  font: 700 12px monospace;
+  letter-spacing: 0.16em;
 }
 .nexusHero h3 {
-    font-size: clamp(46px, 6vw, 84px);
-    letter-spacing: -0.055em;
-    line-height: 1;
-    margin: 12px 0;
+  font-size: clamp(46px, 6vw, 84px);
+  letter-spacing: -0.055em;
+  line-height: 1;
+  margin: 12px 0;
 }
 .nexusHero span {
-    color: var(--ice);
+  color: var(--ice);
 }
 .nexusHero strong {
-    font-size: clamp(18px, 2vw, 26px);
-    color: #ffbf62;
+  font-size: clamp(18px, 2vw, 26px);
+  color: #ffbf62;
 }
 .nexusPortrait {
-    grid-column: 2;
-    grid-row: 1/3;
-    position: relative;
-    width: min(88%, 43vh, 400px);
-    aspect-ratio: 1;
-    justify-self: center;
-    border-radius: 50%;
-    background: repeating-conic-gradient(
-        #65eaff99 0deg 1deg,
-        transparent 1deg 4deg
-    );
-    box-shadow: 0 0 65px #18cfff26;
+  grid-column: 2;
+  grid-row: 1/3;
+  position: relative;
+  width: min(88%, 43vh, 400px);
+  aspect-ratio: 1;
+  justify-self: center;
+  border-radius: 50%;
+  background: repeating-conic-gradient(
+    #65eaff99 0deg 1deg,
+    transparent 1deg 4deg
+  );
+  box-shadow: 0 0 65px #18cfff26;
 }
 .nexusPortrait:before,
 .nexusPortrait div {
-    content: '';
-    position: absolute;
-    inset: 3%;
-    border-radius: 50%;
-    background: conic-gradient(
-        #5ef5ff 32%,
-        #0b3047 32% 39%,
-        #ffb956 39% 48%,
-        #0b3047 48% 53%,
-        #5ef5ff 53% 81%,
-        #0b3047 81%
-    );
+  content: "";
+  position: absolute;
+  inset: 3%;
+  border-radius: 50%;
+  background: conic-gradient(
+    #5ef5ff 32%,
+    #0b3047 32% 39%,
+    #ffb956 39% 48%,
+    #0b3047 48% 53%,
+    #5ef5ff 53% 81%,
+    #0b3047 81%
+  );
 }
 .nexusPortrait div {
-    inset: 4%;
-    overflow: hidden;
-    border: 8px solid #061526;
+  inset: 4%;
+  overflow: hidden;
+  border: 8px solid #061526;
 }
 .nexusPortrait img {
-    object-fit: cover;
-    transform: scale(1.65);
-    transform-origin: 60% 12%;
+  object-fit: cover;
+  transform: scale(1.65);
+  transform-origin: 60% 12%;
 }
 .nexusBio p {
-    color: #c6d8ed;
-    font:
-        17px/1.55 Arial,
-        sans-serif;
-    max-width: 56ch;
-    margin: 16px 0;
+  color: #c6d8ed;
+  font:
+    17px/1.55 Arial,
+    sans-serif;
+  max-width: 56ch;
+  margin: 16px 0;
 }
 .nexusBio dl,
 .nexusActions,
 .quickNexus a,
 .quickNexus button,
 .nexusWork {
-    display: flex;
-    align-items: center;
-    gap: 10px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
 }
 .nexusBio dl {
-    margin: 22px 0;
-    gap: 0;
+  margin: 22px 0;
+  gap: 0;
 }
 .nexusBio dl div {
-    display: flex;
-    flex-direction: column-reverse;
-    padding: 0 2vw;
-    border-left: 1px solid #385372;
+  display: flex;
+  flex-direction: column-reverse;
+  padding: 0 2vw;
+  border-left: 1px solid #385372;
 }
 .nexusBio dl div:first-child {
-    padding-left: 0;
-    border: none;
+  padding-left: 0;
+  border: none;
 }
 .nexusBio dd {
-    margin: 0;
-    font-size: 24px;
-    font-weight: 800;
+  margin: 0;
+  font-size: 24px;
+  font-weight: 800;
 }
 .nexusBio dt {
-    color: #b8d0e8;
-    font-size: 13px;
+  color: #b8d0e8;
+  font-size: 13px;
 }
 .nexusActions {
-    flex-wrap: wrap;
-    gap: 20px;
+  flex-wrap: wrap;
+  gap: 20px;
 }
 .quickNexus button,
 .quickNexus a {
-    font:
-        700 14px Arial,
-        sans-serif;
-    text-transform: none;
-    clip-path: none;
-    text-decoration: none;
-    color: #eafaff;
+  font:
+    700 14px Arial,
+    sans-serif;
+  text-transform: none;
+  clip-path: none;
+  text-decoration: none;
+  color: #eafaff;
 }
 .quickNexus .nexusActions button {
-    border-radius: 10px;
-    background: linear-gradient(#8dfaff, #27d4ff);
-    color: #062039;
-    border: 1px solid #beffff;
-    box-shadow: 0 4px #117497;
-    padding: 14px 18px;
+  border-radius: 10px;
+  background: linear-gradient(#8dfaff, #27d4ff);
+  color: #062039;
+  border: 1px solid #beffff;
+  box-shadow: 0 4px #117497;
+  padding: 14px 18px;
 }
 .quickNexus .nexusActions button:hover {
-    filter: brightness(1.16);
+  filter: brightness(1.16);
 }
 .nexusWork {
-    justify-content: space-between;
-    border-top: 1px solid #335071;
-    padding: 12px 0;
+  justify-content: space-between;
+  border-top: 1px solid #335071;
+  padding: 12px 0;
 }
 .quickNexus .nexusWork button {
-    background: none;
-    border: none;
-    padding: 8px;
-    color: var(--ice);
+  background: none;
+  border: none;
+  padding: 8px;
+  color: var(--ice);
 }
 .nexusLinks {
-    display: grid;
-    grid-template-columns: repeat(6, 1fr);
-    gap: 9px;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 9px;
 }
 .nexusLinks a {
-    background: #112642;
-    border: 1px solid #314d70;
-    border-radius: 9px;
-    justify-content: space-between;
-    padding: 16px 12px;
+  background: #112642;
+  border: 1px solid #314d70;
+  border-radius: 9px;
+  justify-content: space-between;
+  padding: 16px 12px;
 }
 .quickNexus svg {
-    color: var(--ice);
-    flex: none;
+  color: var(--ice);
+  flex: none;
 }
 .nexusActions button svg {
-    color: inherit;
+  color: inherit;
 }
 .quickNexus a:hover,
 .quickNexus .nexusWork button:hover {
-    color: #ffc66b;
-    border-color: #ffc66b;
+  color: #ffc66b;
+  border-color: #ffc66b;
 }
 @media (max-width: 1050px) {
-    .nexusLinks {
-        grid-template-columns: repeat(3, 1fr);
-    }
+  .nexusLinks {
+    grid-template-columns: repeat(3, 1fr);
+  }
 }
 @media (max-width: 700px) {
-    .nexusHero {
-        grid-template-columns: 1fr 36%;
-        padding-top: 0;
-    }
-    .nexusPortrait {
-        grid-row: 1;
-        width: 100%;
-    }
-    .nexusPortrait div {
-        border-width: 3px;
-    }
-    .nexusHero h3 {
-        font-size: clamp(25px, 7vw, 44px);
-    }
-    .nexusHero strong {
-        font-size: 15px;
-    }
-    .nexusBio {
-        grid-column: 1/-1;
-    }
-    .nexusBio p {
-        font-size: 16px;
-    }
-    .nexusBio dl {
-        justify-content: space-between;
-    }
-    .nexusBio dt {
-        font-size: 12px;
-    }
-    .nexusBio dd {
-        font-size: 20px;
-    }
-    .nexusLinks {
-        grid-template-columns: repeat(2, 1fr);
-    }
-    .quickNexus small {
-        font-size: 10px;
-    }
-    .nexusActions {
-        gap: 16px;
-    }
+  .nexusHero {
+    grid-template-columns: 1fr 36%;
+    padding-top: 0;
+  }
+  .nexusPortrait {
+    grid-row: 1;
+    width: 100%;
+  }
+  .nexusPortrait div {
+    border-width: 3px;
+  }
+  .nexusHero h3 {
+    font-size: clamp(25px, 7vw, 44px);
+  }
+  .nexusHero strong {
+    font-size: 15px;
+  }
+  .nexusBio {
+    grid-column: 1/-1;
+  }
+  .nexusBio p {
+    font-size: 16px;
+  }
+  .nexusBio dl {
+    justify-content: space-between;
+  }
+  .nexusBio dt {
+    font-size: 12px;
+  }
+  .nexusBio dd {
+    font-size: 20px;
+  }
+  .nexusLinks {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .quickNexus small {
+    font-size: 10px;
+  }
+  .nexusActions {
+    gap: 16px;
+  }
 }
