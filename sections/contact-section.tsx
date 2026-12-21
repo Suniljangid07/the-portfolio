@@ -35,7 +35,7 @@ export function ContactSection() {
                             </p>
 
                             <div className="mt-8 space-y-4">
-                                {socialLinks.map((link, index) => {
+                                {socialLinks.map((link) => {
                                     const iconSpec = socialIconMap[link.label];
                                     const Icon = iconSpec.icon;
 

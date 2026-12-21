@@ -1,26 +1,12 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import {
-    MdHub,
-    MdOutlineEngineering,
-    MdOutlineHealthAndSafety,
-} from 'react-icons/md';
-import { RiRobot2Line, RiShieldCheckLine } from 'react-icons/ri';
 import { SectionHeading } from '@/components/ui/section-heading';
 import { Card3D } from '@/components/ui/card-3d';
 import { SectionReveal } from '@/components/ui/section-reveal';
 import { TechBadge } from '@/components/ui/tech-badge';
 import { categoryIconMap, skillIconMap } from '@/lib/iconography';
-import { capabilities, skillCategories } from '@/lib/data';
-
-const capabilityIcons = [
-    MdOutlineEngineering,
-    MdHub,
-    RiRobot2Line,
-    RiShieldCheckLine,
-    MdOutlineHealthAndSafety,
-];
+import { skillCategories } from '@/lib/data';
 
 const capabilityGlows = ['cyan', 'blue', 'purple', 'green', 'orange'] as const;
 

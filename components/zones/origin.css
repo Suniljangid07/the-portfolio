@@ -1,0 +1,303 @@
+main:has(.archive) {
+  min-height: 0;
+}
+main:has(.archive) > header,
+main:has(.archive) > nav,
+main:has(.archive) > .volume {
+  display: none;
+}
+main .panel:has(.archive) {
+  padding: 0;
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+main .panel:has(.archive) > h2:first-child {
+  position: absolute;
+  top: 16px;
+  left: 20px;
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  font: bold 14px monospace;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  z-index: 4;
+}
+.panel:has(.archive) h2 button {
+  padding: 8px 14px;
+}
+.archive,
+.archiveStrip {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.archiveStrip {
+  overflow: visible;
+  pointer-events: none;
+  --span: 105vw;
+}
+.archive .archiveSky {
+  width: 106%;
+  left: -3%;
+}
+.archive .walker {
+  width: 27vh;
+  height: 20.45%;
+  top: 63.2%;
+  translate: -50% 0;
+  pointer-events: none;
+}
+.archiveTitle {
+  position: absolute;
+  right: 24px;
+  top: 26px;
+  color: #9fdaf7;
+  letter-spacing: 0.15em;
+}
+.memory {
+  pointer-events: auto;
+  position: absolute;
+  top: 10%;
+  height: 53%;
+  width: min(790px, 78vw);
+  translate: -50% 0;
+  background: linear-gradient(130deg, #101c34fa, #060d1ffa);
+  border: 1px solid var(--accent);
+  border-top: 4px solid var(--accent);
+  display: flex;
+  flex-direction: column;
+  box-shadow:
+    0 0 0 6px #080d1f,
+    0 14px 58px #05051b99,
+    0 0 30px color-mix(in srgb, var(--accent) 35%, transparent);
+  color: #edf6ff;
+}
+.memoryHead,
+.memoryFoot {
+  padding: 10px 4%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #12213a;
+  font:
+    700 12px/1.25 Consolas,
+    monospace;
+  color: var(--accent);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.memoryHead svg {
+  font-size: 22px;
+  flex: none;
+}
+.memoryHead span:last-child,
+.memoryFoot button {
+  margin-left: auto;
+  white-space: nowrap;
+}
+.memoryFoot {
+  font-size: 12px;
+  letter-spacing: 0.045em;
+  padding-block: 7px;
+}
+.memoryFoot button {
+  font-size: 11px;
+  padding: 7px 14px;
+  color: white;
+}
+.memoryText {
+  padding: clamp(12px, 2vh, 24px) 4%;
+  overflow: auto;
+  flex: 1;
+  scrollbar-color: var(--accent) #121e33;
+  scrollbar-width: thin;
+}
+.memoryText h3 {
+  font-size: clamp(23px, 3.7vh, 40px);
+  margin: 0 0 4px;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+.memoryText b {
+  font-size: clamp(16px, 2.15vh, 23px);
+  color: var(--accent);
+}
+.when {
+  color: #b4c9df;
+  font:
+    14px/1.5 Consolas,
+    monospace;
+  margin: 4px 0 12px;
+}
+.memoryText ul {
+  padding-left: 19px;
+  list-style: square;
+}
+.memoryText li {
+  font-size: clamp(15px, 1.92vh, 19px);
+  margin-bottom: 10px;
+  line-height: 1.43;
+}
+.memoryText li::marker {
+  color: var(--accent);
+}
+.walkControls,
+.yearRail {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  left: 50%;
+  translate: -50% 0;
+  bottom: 2.4%;
+  width: min(96%, 760px);
+}
+.walkControls {
+  bottom: 9%;
+  gap: 16px;
+  color: #d7dff8;
+  font: 12px monospace;
+}
+.walkControls button,
+.yearRail button {
+  padding: 9px 14px;
+  font-size: 12px;
+}
+.walkControls button:disabled {
+  opacity: 0.43;
+  cursor: default;
+}
+.yearRail {
+  flex-direction: row-reverse;
+}
+.yearRail button {
+  flex: 1;
+  border-bottom: 2px solid #526084;
+}
+.yearRail button[aria-pressed="true"] {
+  border-bottom-color: #ffbb55;
+  color: #ffcc75;
+}
+.timelineQuick {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 16px;
+}
+.timelineQuick .yearRail,
+.timelineQuick .memory,
+.timelineQuick .archiveStrip {
+  position: relative;
+  inset: auto;
+  width: 100%;
+  translate: none;
+  height: auto;
+  flex-direction: row;
+}
+.timelineQuick .memory {
+  flex-direction: column;
+}
+.timelineQuick .yearRail {
+  flex-wrap: wrap;
+}
+main:has(.archive) > output {
+  left: auto;
+  right: 12px;
+  bottom: 20%;
+  translate: 0;
+  padding: 7px;
+  font-size: 11px;
+}
+@media (max-width: 740px) {
+  .archive .memory {
+    width: 92vw;
+    top: 9%;
+    height: 55%;
+  }
+  .memoryHead,
+  .memoryFoot {
+    font-size: 10px;
+    letter-spacing: 0.015em;
+    gap: 7px;
+  }
+  .memoryFoot button,
+  .walkControls button,
+  .yearRail button {
+    padding: 8px;
+    font-size: 10px;
+  }
+  .memoryText li {
+    font-size: 15px;
+  }
+  .when {
+    font-size: 12px;
+  }
+  .archiveTitle {
+    font-size: 9px;
+    letter-spacing: 0;
+    right: 12px;
+  }
+  main .panel:has(.archive) > h2:first-child {
+    font-size: 10px;
+    left: 8px;
+    gap: 6px;
+    letter-spacing: 0;
+  }
+  .walkControls {
+    gap: 8px;
+    font-size: 10px;
+  }
+  .walkControls span {
+    max-width: 100px;
+    text-align: center;
+  }
+  .yearRail button span {
+    display: block;
+  }
+  .archive .walker {
+    height: 19%;
+    top: 64.5%;
+    width: 25vh;
+  }
+  main:has(.archive) > output {
+    bottom: 22%;
+    max-width: 30%;
+    font-size: 9px;
+  }
+}
+@media (max-height: 660px) {
+  .archive .memory {
+    top: 15%;
+    height: 47%;
+  }
+  .memoryHead,
+  .memoryFoot {
+    padding-block: 3px;
+    font-size: 10px;
+  }
+  .memoryHead svg {
+    font-size: 14px;
+  }
+  .memoryFoot button,
+  .walkControls button,
+  .yearRail button {
+    padding: 4px;
+    font-size: 10px;
+  }
+  .walkControls {
+    bottom: 10%;
+  }
+  .yearRail {
+    bottom: 1%;
+  }
+  .yearRail button span {
+    display: inline;
+  }
+  .archive .walker {
+    top: 62.5%;
+    height: 21%;
+    width: 28vh;
+  }
+}

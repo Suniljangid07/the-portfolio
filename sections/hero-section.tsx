@@ -5,13 +5,13 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { FaGithub, FaLinkedin } from 'react-icons/fa6';
 import { FiArrowDownRight } from 'react-icons/fi';
 import { MdHub, MdOutlineEngineering } from 'react-icons/md';
-import { RiBrain2Line, RiShieldCheckLine } from 'react-icons/ri';
+import { RiBrain2Line } from 'react-icons/ri';
 import { CountUp } from '@/components/ui/count-up';
 import { GlowButton } from '@/components/ui/glow-button';
 import { Card3D } from '@/components/ui/card-3d';
 import { SectionReveal } from '@/components/ui/section-reveal';
 import { TerminalBlock } from '@/components/ui/terminal-block';
-import { heroHighlights, heroSignals } from '@/lib/data';
+import { heroHighlights } from '@/lib/data';
 
 const rotatingSignals = [
     'Founding Software Engineer',
@@ -30,12 +30,6 @@ const heroMetrics = [
 ];
 
 const pillarIcons = [MdOutlineEngineering, MdHub, RiBrain2Line];
-const signalIcons = [
-    MdOutlineEngineering,
-    RiBrain2Line,
-    MdHub,
-    RiShieldCheckLine,
-];
 
 export function HeroSection() {
     const [signalIndex, setSignalIndex] = useState(0);

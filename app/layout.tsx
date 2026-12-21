@@ -1,8 +1,8 @@
-import type { Metadata } from "next";
+﻿import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Sunil Jangid | Founding Software Engineer",
+  title: "SUNIL OS // THE PROTOCOL ODYSSEY — Sunil Jangid",
   description:
     "Immersive portfolio for Sunil Jangid, a founding software engineer focused on AI systems, integrations, and scalable product architecture.",
   keywords: [

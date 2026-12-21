@@ -1,5 +1,3 @@
-import { label } from 'framer-motion/client';
-
 export type NavItem = {
     id: string;
     label: string;
